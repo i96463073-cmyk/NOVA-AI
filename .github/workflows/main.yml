@@ -22,7 +22,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -33,7 +32,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install project dependencies
+      - name: Install dependencies
         run: npm install
 
       - name: Install Capacitor
@@ -50,7 +49,7 @@ jobs:
           }
           EOF
 
-      - name: Build web application
+      - name: Build NOVA AI
         run: npm run build
 
       - name: Create Android project
@@ -59,13 +58,13 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Generate APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload NOVA AI APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: NOVA-AI-Android-APK
